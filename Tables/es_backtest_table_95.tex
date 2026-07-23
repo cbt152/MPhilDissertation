@@ -1,16 +1,16 @@
 \begin{table}[htbp]
 \centering
 \small
-\caption[ES backtesting results at the 95\%level]{Acerbi-Szekely $Z_1$ expected shortfall backtest results at the 95\% level, based on a parametric bootstrap, with rejection decisions at the 5\% significance level.}
+\caption[ES backtesting results at the 95\% level]{Acerbi-Szekely $Z_1$ expected shortfall backtest results at the 95\% level, based on a parametric bootstrap, with rejection decisions at the 5\% significance level.}
 \label{tab:es_backtest_95}
 \begin{tabular}{lrrrr}
 \toprule
 Model & VaR Violations & $Z_1$ Statistic & Bootstrap p-value & Reject 5\% \\
 \midrule
-GARCH & 237 & 2.148 & 0.987 & No \\
-EGARCH & 249 & 2.194 & 0.996 & No \\
-GJR-GARCH & 252 & 2.193 & 0.998 & No \\
-XGBoost & 299 & 9.343 & 1.000 & No \\
+GARCH & 237 & 2.148 & 0.013 & Yes \\
+EGARCH & 249 & 2.194 & 0.004 & Yes \\
+GJR-GARCH & 252 & 2.193 & 0.002 & Yes \\
+XGBoost & 299 & 9.343 & $<0.001$ & Yes \\
 \bottomrule
 \end{tabular}
 

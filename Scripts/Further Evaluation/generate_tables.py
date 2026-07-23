@@ -243,6 +243,9 @@ def generate_es_table(
     df = pd.read_csv(input_file)
     df = sort_by_model(df, "model")
 
+    def format_p(x):
+        return "$<0.001$" if x < 0.001 else f"{x:.3f}"
+
     for level, level_pct, label_suffix in [(0.95, "95", "95"), (0.99, "99", "99")]:
         level_df = df[df["ES_level"] == level].copy()
 
@@ -263,10 +266,10 @@ def generate_es_table(
         )
 
         level_df["$Z_1$ Statistic"] = level_df["$Z_1$ Statistic"].map(lambda x: f"{x:.3f}")
-        level_df["Bootstrap p-value"] = level_df["Bootstrap p-value"].map(lambda x: f"{x:.3f}")
+        level_df["Bootstrap p-value"] = level_df["Bootstrap p-value"].map(format_p)
         level_df["Reject 5%"] = level_df["Reject 5%"].map(lambda x: "Yes" if x else "No")
 
-        short_caption = f"ES backtesting results at the {level_pct}\\%level"
+        short_caption = f"ES backtesting results at the {level_pct}\\% level"
 
         caption = (
             f"Acerbi-Szekely $Z_1$ expected shortfall backtest results at the "

@@ -383,7 +383,12 @@ def acerbi_szekely_test(
 
     Z1 = (1 / (n * alpha)) * sum_t [ I_t * losses_t / ES_t ] + 1
 
-    where I_t is the VaR violation indicator. Under H0, E[Z1] = 0.
+    where I_t is the VaR violation indicator and losses_t = -return_t is a
+    POSITIVE-magnitude loss (note this differs in sign from Acerbi-Szekely's
+    own Xt, which is a signed P&L; ESα,t is likewise a positive magnitude
+    here, consistent with Definition 4.2). Under H0, this statistic is
+    centred near +2 rather than 0, since E[losses_t/ES_t | violation] ≈ 1
+    under correct calibration, before the "+1" term is added.
 
     Null distribution: for each bootstrap replication, simulate a full path
     of standardised innovations from the MODEL'S OWN fitted distribution
@@ -398,11 +403,15 @@ def acerbi_szekely_test(
     as a parametric bootstrap approximation rather than the paper's exact
     (asymptotic) test.
 
-    The reported p-value is ONE-SIDED: p = P(Z1_sim <= Z1_observed). Under
-    H0, E[Z1] = 0, and ES is understated (tail risk underestimated) when
-    Z1 is significantly BELOW zero, so only the left tail of the bootstrap
-    null distribution is used to judge significance. A model that overstates
-    ES (conservative) will simply fail to reject, which is the intended
+    The reported p-value is ONE-SIDED: p = P(Z1_sim >= Z1_observed). Under
+    our positive-magnitude convention, ES is understated (tail risk
+    underestimated) when realised losses exceed the ES forecast on
+    violation days, which pushes Z1 significantly ABOVE its ~+2 baseline
+    (the sign of this test is therefore reversed relative to Acerbi and
+    Szekely's own signed-Xt formulation, where understatement instead
+    drives their Z1 below zero). Only the right tail of the bootstrap null
+    distribution is used to judge significance. A model that overstates ES
+    (conservative) will simply fail to reject, which is the intended
     asymmetry for a risk-management backtest.
     """
     n = len(losses)
@@ -450,7 +459,7 @@ def acerbi_szekely_test(
         sim_ratio_sum / (n * alpha) + 1,
     )
 
-    p_value = np.mean(boot_stats <= z1)  # one-sided: reject if Z1 too negative
+    p_value = np.mean(boot_stats >= z1)  # one-sided: reject if Z1 too large (positive-magnitude convention)
 
     return {
         "n_violations": n_violations,
