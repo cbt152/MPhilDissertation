@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption[Ljung--Box and ARCH-LM tests]{Ljung--Box tests \citep{Ljung1978On} on $X_t$, $|X_t|$, and $X_t^2$, and the ARCH-LM test \citep{Engle1982Autoregressive}, each evaluated at lag 10 ($n=5809$). For the Ljung--Box test, significance indicates rejection of the null hypothesis of no serial correlation. For the ARCH-LM test, significance indicates rejection of the null hypothesis of no ARCH effects.}
+\label{tab:acf_tests}
+\begin{tabular}{lccc}
+\toprule
+Test & Variable & Statistic & $p$-value \\
+\midrule
+Ljung--Box & $X_t$ & $45.54$ & $<0.001^{***}$ \\
+Ljung--Box & $|X_t|$ & $4457.38$ & $<0.001^{***}$ \\
+Ljung--Box & $X_t^2$ & $3515.49$ & $<0.001^{***}$ \\
+ARCH-LM & $X_t$ & $1224.29$ & $<0.001^{***}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

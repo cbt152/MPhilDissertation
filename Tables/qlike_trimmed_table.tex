@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption[QLIKE sensitivity to extreme forecast errors]{Sensitivity of QLIKE to extreme forecast errors, comparing raw QLIKE against top-1\% trimmed and winsorised variants. The flagged-observations column reports the share of forecasts excluded or capped under trimming.}
+\label{tab:qlike_trimmed}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Raw QLIKE & Trimmed QLIKE & Winsorised QLIKE & Flagged observations (\%) \\
+\midrule
+GARCH & 0.804 & 0.670 & 0.752 & 1.0 \\
+EGARCH & 0.755 & 0.623 & 0.707 & 1.0 \\
+GJR-GARCH & 0.754 & 0.630 & 0.706 & 1.0 \\
+XGBoost & 517.430 & 0.791 & 0.967 & 1.0 \\
+\bottomrule
+\end{tabular}
+
+\end{table}

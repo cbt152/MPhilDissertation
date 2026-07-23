@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+                        & $P_t$ & $\log(P_t)$ & $X_t$ \\
+                        & (trend + constant) & (trend + constant) & (constant only) \\
+        \midrule
+        ADF statistic   & $-2.927$ & $-3.036$ & $-15.755^{***}$ \\
+        KPSS statistic  & $0.420^{***}$ & $0.281^{***}$ & $0.042$ \\
+        \bottomrule
+    \end{tabular}
+    \caption[ADF and KPSS stationarity tests]{ADF and KPSS test statistics for $P_t$, $\log(P_t)$, and $X_t$, with
+    regression specification for each series shown in parentheses.
+    For the ADF test, significance indicates rejection of the
+    unit-root null. For the KPSS test, significance indicates rejection of
+    the (trend- or level-)stationarity null. ADF lags were
+    selected by AIC \citep{Akaike1974A}; KPSS lags followed the automatic selection procedure of
+    \citet{Hobijn2004Generalizations}.}
+    \label{tab:stationarity_tests}
+\end{table}

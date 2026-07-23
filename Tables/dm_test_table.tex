@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption[Diebold-Mariano tests]{Pairwise Diebold-Mariano test statistics comparing forecast accuracy across models, with Holm-Bonferroni-adjusted p-values correcting for multiple comparisons.}
+\label{tab:dm_test}
+\begin{tabular}{llrrrr}
+\toprule
+Model 1 & Model 2 & DM Statistic & p-value & Holm-adjusted p-value & Preferred Model \\
+\midrule
+GARCH & GJR-GARCH & 0.879 & 0.380 & 0.759 & no-difference \\
+GARCH & XGBoost & -3.430 & $<0.001$ & 0.002 & GARCH \\
+EGARCH & GARCH & -2.753 & 0.006 & 0.018 & EGARCH \\
+EGARCH & GJR-GARCH & -0.425 & 0.671 & 0.759 & no-difference \\
+EGARCH & XGBoost & -3.875 & $<0.001$ & $<0.001$ & EGARCH \\
+GJR-GARCH & XGBoost & -3.788 & $<0.001$ & $<0.001$ & GJR-GARCH \\
+\bottomrule
+\end{tabular}
+
+\end{table}

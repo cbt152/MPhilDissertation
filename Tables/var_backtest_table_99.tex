@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption[VaR backtesting results at the 99\% level]{VaR backtesting results at the 99\% confidence level, reporting empirical violation rates alongside Kupiec unconditional coverage ($p_{UC}$), independence ($p_{Ind}$), and Christoffersen conditional coverage ($p_{CC}$) test p-values. Each backtest is based on N = 4,537 out-of-sample observations.}
+\label{tab:var_backtest_99}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Viol. & Viol. Rate & $p_{UC}$ & $p_{Ind}$ & $p_{CC}$ \\
+\midrule
+GARCH & 72 & 1.59\% & 0.000 & 0.006 & 0.000 \\
+EGARCH & 72 & 1.59\% & 0.000 & 0.460 & 0.001 \\
+GJR-GARCH & 75 & 1.65\% & 0.000 & 0.523 & 0.000 \\
+XGBoost & 99 & 2.18\% & 0.000 & 0.007 & 0.000 \\
+\bottomrule
+\end{tabular}
+
+\end{table}

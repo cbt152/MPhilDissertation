@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption[Point forecast accuracy (MSE and QLIKE)]{One-step-ahead volatility forecast accuracy for the GARCH(1,1), EGARCH(1,1), GJR-GARCH(1,1) and XGBoost models, evaluated against the squared-return proxy over the full out-of-sample period.}
+\label{tab:mse}
+\begin{tabular}{lrrrr}
+\toprule
+Model & MSE & RMSE & MAE & QLIKE \\
+\midrule
+GARCH & 16.9157 & 4.1129 & 1.3524 & 0.8040 \\
+EGARCH & 16.0710 & 4.0089 & 1.2661 & 0.7546 \\
+GJR-GARCH & 16.3611 & 4.0449 & 1.3185 & 0.7545 \\
+XGBoost & 22.2448 & 4.7164 & 1.5136 & 517.4302 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
